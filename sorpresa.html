@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Evelin 💜</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        color: white;
+        font-family: Arial;
+        text-align: center;
+      }
+
+      /* overlay */
+
+      #overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      /* contador */
+
+      #counter {
+        font-size: 26px;
+        margin-top: 10px;
+      }
+
+      /* nombre */
+
+      #name {
+        font-size: 60px;
+        letter-spacing: 10px;
+        margin-top: 20px;
+        opacity: 0;
+        transition: 2s;
+      }
+
+      /* corazon */
+
+      #heart {
+        font-size: 60px;
+        animation: beat 1s infinite;
+        margin-top: 20px;
+      }
+
+      @keyframes beat {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.3);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* mensajes */
+
+      #message {
+        margin-top: 20px;
+        font-size: 20px;
+        max-width: 600px;
+        opacity: 0;
+        transition: 1s;
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio autoplay loop>
+      <source
+        src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9c77b4.mp3?filename=romantic-ambient-110889.mp3"
+      />
+    </audio>
+
+    <div id="overlay">
+      <h2>Tiempo contigo Evelin 💜</h2>
+
+      <div id="counter"></div>
+
+      <div id="heart">❤️</div>
+
+      <div id="name">EVELIN</div>
+
+      <div id="message"></div>
+    </div>
+
+    <script>
+      /* fecha que conociste a Evelin */
+
+      const startDate = new Date("2025-08-24 00:00:00");
+
+      function updateCounter() {
+        let now = new Date();
+
+        let diff = now - startDate;
+
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        let minutes = Math.floor((diff / (1000 * 60)) % 60);
+        let seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("counter").innerHTML =
+          days + " días " + hours + "h " + minutes + "m " + seconds + "s";
+      }
+
+      setInterval(updateCounter, 1000);
+
+      /* galaxia */
+
+      let scene = new THREE.Scene();
+
+      let camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+
+      let renderer = new THREE.WebGLRenderer();
+
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      document.body.appendChild(renderer.domElement);
+
+      camera.position.z = 5;
+
+      let geometry = new THREE.BufferGeometry();
+
+      let stars = 5000;
+
+      let positions = new Float32Array(stars * 3);
+
+      for (let i = 0; i < stars * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 2000;
+      }
+
+      geometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(positions, 3),
+      );
+
+      let material = new THREE.PointsMaterial({ color: 0xffffff });
+
+      let starField = new THREE.Points(geometry, material);
+
+      scene.add(starField);
+
+      /* animacion galaxia */
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        starField.rotation.y += 0.0005;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      /* mostrar nombre */
+
+      setTimeout(() => {
+        document.getElementById("name").style.opacity = 1;
+      }, 4000);
+
+      /* mensajes desbloqueados */
+
+      let messages = [
+        "Entre millones de estrellas encontré la más especial.",
+        "Cada segundo contigo vale la pena.",
+        "Hoy es el Día de la Mujer.",
+        "Y quería recordarte lo increíble que eres.",
+        "Feliz Día de la Mujer Evelin 💜",
+      ];
+
+      let i = 0;
+
+      function showMessage() {
+        if (i < messages.length) {
+          let m = document.getElementById("message");
+
+          m.style.opacity = 0;
+
+          setTimeout(() => {
+            m.innerHTML = messages[i];
+
+            m.style.opacity = 1;
+
+            i++;
+          }, 500);
+        }
+      }
+
+      setInterval(showMessage, 5000);
+    </script>
+  </body>
+</html>
